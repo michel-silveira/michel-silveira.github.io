@@ -110,6 +110,12 @@ h1 span {
 .terminal .prompt {
   color: var(--accent);
 }
+.terminal .prompt span {
+  color: var(--fg);
+}
 .terminal .out {
   color: var(--muted);
+}
+.indent {
+  padding-left: 2ch;
 }

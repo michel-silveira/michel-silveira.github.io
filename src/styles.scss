@@ -95,4 +95,24 @@ h3 {
   text-wrap: balance;
   margin: 0;
 }
-h2 { font-size: 1.9rem; font-weight: 400; letter-spacing: -0.01em; }
+h2 {
+  font-size: 1.9rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.tags li {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--fg);
+}

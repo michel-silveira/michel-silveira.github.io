@@ -9,7 +9,7 @@ export class Navbar {
   protected readonly expanded = signal(false);
 
   protected toggleMenu() {
-    this.expanded.update(v => !v);
+    this.expanded.update((v) => !v);
   }
 
   protected closeMenu() {

@@ -1,8 +1,8 @@
-import { Component } from "@angular/core";
+import { Component } from '@angular/core';
 
 @Component({
-    selector: 'app-projects',
-    styleUrl: './projects.scss',
-    templateUrl: './projects.html'
+  selector: 'app-projects',
+  styleUrl: './projects.scss',
+  templateUrl: './projects.html',
 })
 export class Projects {}

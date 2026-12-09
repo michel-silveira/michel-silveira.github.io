@@ -3,9 +3,10 @@ import { RouterOutlet } from '@angular/router';
 import { Wallpaper } from './wallpaper/wallpaper';
 import { Navbar } from './navbar/navbar';
 import { Hero } from './hero/hero';
+import { Projects } from './projects/projects';
 
 @Component({
-  imports: [RouterOutlet, Wallpaper, Navbar, Hero],
+  imports: [RouterOutlet, Wallpaper, Navbar, Hero, Projects],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

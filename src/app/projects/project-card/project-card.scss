@@ -1,0 +1,45 @@
+:host {
+  display: grid;
+  min-width: 0;
+}
+.card {
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 12px;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 48px var(--glass-shadow);
+}
+.card-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.card h3 {
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.card a.repo {
+  justify-self: start;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.card a.repo:hover {
+  text-decoration: underline;
+}

@@ -6,6 +6,8 @@
     >
   </div>
   <div class="projects">
-    <app-project-card />
+    @for (project of projects; track project.repo) {
+      <app-project-card [project]="project" />
+    }
   </div>
 </section>

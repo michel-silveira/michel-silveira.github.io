@@ -1,45 +1,11 @@
 <article class="card glass">
-  <span class="card-meta">Node.js</span>
-  <h3>Steam Bot</h3>
-  <p>A Steam bot running on Node.js, ready to configure and use.</p>
+  <span class="card-meta">{{ project().meta }}</span>
+  <h3>{{ project().title }}</h3>
+  <p>{{ project().description }}</p>
   <ul class="tags">
-    <li>JavaScript</li>
-    <li>Node.js</li>
-    <li>Steam API</li>
+    @for (tag of project().tags; track tag) {
+      <li>{{ tag }}</li>
+    }
   </ul>
-  <a class="repo" href="https://github.com/Emberdot/vienna-bot" target="_blank">Repository →</a>
-</article>
-<article class="card glass">
-  <span class="card-meta">Angular 22</span>
-  <h3>This homepage</h3>
-  <p>
-    Started in 2020 as a university assignment, now rebuilt with Angular and deployed with GitHub
-    Actions.
-  </p>
-  <ul class="tags">
-    <li>Angular</li>
-    <li>TypeScript</li>
-    <li>SCSS</li>
-  </ul>
-  <a
-    class="repo"
-    href="https://github.com/michel-silveira/michel-silveira.github.io"
-    target="_blank"
-    >Repository →</a
-  >
-</article>
-<article class="card glass">
-  <span class="card-meta">Java</span>
-  <h3>BDO Calculator</h3>
-  <p>A marketplace tax calculator for Black Desert Online.</p>
-  <ul class="tags">
-    <li>Java</li>
-    <li>CLI</li>
-  </ul>
-  <a
-    class="repo"
-    href="https://github.com/Emberdot/blackdesert-calculator-for-mp-tax"
-    target="_blank"
-    >Repository →</a
-  >
+  <a class="repo" [href]="project().repo" target="_blank">Repository →</a>
 </article>

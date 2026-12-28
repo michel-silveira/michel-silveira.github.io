@@ -74,6 +74,9 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
 }
+html {
+  scroll-padding-top: 90px;
+}
 .glass {
   background: var(--glass);
   -webkit-backdrop-filter: blur(var(--blur)) saturate(150%);

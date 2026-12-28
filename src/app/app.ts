@@ -4,10 +4,11 @@ import { Wallpaper } from './wallpaper/wallpaper';
 import { Navbar } from './navbar/navbar';
 import { Hero } from './hero/hero';
 import { Projects } from './projects/projects';
+import { Contact } from './contact/contact';
 import { Footer } from './footer/footer';
 
 @Component({
-  imports: [RouterOutlet, Wallpaper, Navbar, Hero, Projects, Footer],
+  imports: [RouterOutlet, Wallpaper, Navbar, Hero, Projects, Contact, Footer],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

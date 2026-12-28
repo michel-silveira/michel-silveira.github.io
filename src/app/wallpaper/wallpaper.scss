@@ -15,6 +15,11 @@
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
+
+  // Firefox flickers when backdrop-filter panels sit over moving blobs
+  @supports (-moz-appearance: none) {
+    animation: none;
+  }
 }
 .blob-1 {
   width: 46vmax;

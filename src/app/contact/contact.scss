@@ -18,6 +18,10 @@
   padding: 10px 16px;
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
+
+  a {
+    color: var(--fg);
+  }
 }
 @media (max-width: 820px) {
   .contact {

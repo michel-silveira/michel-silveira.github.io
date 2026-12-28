@@ -23,14 +23,14 @@ export class Projects {
       title: 'Steam Bot',
       description: 'A Steam bot running on Node.js, ready to configure and use.',
       tags: ['JavaScript', 'Node.js', 'Steam API'],
-      repo: 'https://github.com/Emberdot/vienna-bot',
+      repo: 'https://github.com/michel-silveira/steam-bot',
     },
     {
       meta: 'Java',
       title: 'BDO Calculator',
       description: 'A marketplace tax calculator for Black Desert Online.',
       tags: ['Java', 'CLI'],
-      repo: 'https://github.com/Emberdot/blackdesert-calculator-for-mp-tax',
+      repo: 'https://github.com/michel-silveira/blackdesert-mp-tax-calculator',
     },
   ];
 }

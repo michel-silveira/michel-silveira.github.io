@@ -1,64 +1,121 @@
-/* Emberdot Dev CSS Document */
+@use '@fontsource-variable/outfit';
+@use '@fontsource-variable/dm-sans';
+@use '@fontsource-variable/jetbrains-mono';
+
+@mixin dark-tokens {
+  --bg: #1c1519;
+  --blob-1: #6b3550;
+  --blob-2: #4a2a3a;
+  --blob-3: #7a4860;
+  --glass: rgb(42 29 36 / 0.46);
+  --glass-strong: rgb(42 29 36 / 0.7);
+  --glass-border: rgb(255 214 228 / 0.13);
+  --glass-shadow: rgb(0 0 0 / 0.3);
+  --fg: #f3e6ec;
+  --muted: #b89eab;
+  --accent: #f2a9c2;
+  --accent-soft: rgb(242 169 194 / 0.16);
+  --on-accent: #2a1820;
+  --line: rgb(243 230 236 / 0.1);
+  color-scheme: dark;
+}
+
+:root {
+  /* Color tokens */
+  --bg: #e9e0e4;
+  --blob-1: #f0b3c6;
+  --blob-2: #f6d3dc;
+  --blob-3: #e2bfd2;
+  --glass: rgb(255 249 251 / 0.42);
+  --glass-strong: rgb(255 249 251 / 0.64);
+  --glass-border: rgb(255 255 255 / 0.6);
+  --glass-shadow: rgb(120 60 85 / 0.1);
+  --fg: #3b2a32;
+  --muted: #7b6570;
+  --accent: #c25f86;
+  --accent-soft: rgb(240 179 198 / 0.45);
+  --on-accent: #fff7fa;
+  --line: rgb(59 42 50 / 0.1);
+
+  /* Fonts */
+  --font-display: 'Outfit Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'DM Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Radius and blur tokens */
+  --blur: 22px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark-tokens;
+  }
+}
+:root[data-theme='dark'] {
+  @include dark-tokens;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 body {
-    background-color: #9e9f9f;
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
-h1 {
-    font-family: "Blacklisted";
-    font-size: 75px;
-    text-align: center;
-    background: -webkit-linear-gradient(#ff8902, #ea3e5d);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 0.5px black;
-    margin: 0 0 0px;
+html {
+  scroll-padding-top: 90px;
 }
-.p-h1 {
-    font-family: Tahoma, Geneva, sans-serif;
-    font-size: 30px;
-    color: black;
-    text-align: center;
-    -webkit-text-stroke: 0.1px black;
-    margin: 0 0 70px;
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(150%);
+  backdrop-filter: blur(var(--blur)) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 40px var(--glass-shadow);
 }
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+h1,
+h2,
 h3 {
-    margin: 20px 0 10px;
-    font-size: 35px;
-    background: -webkit-linear-gradient(#ff8902, #ea3e5d);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+  font-family: var(--font-display);
+  text-wrap: balance;
+  margin: 0;
 }
-.p-h3 {
-    font-family: Arial;
-    color: #88878e;
-    margin: 0 0 20px;
-    font-size: 100%;
+h2 {
+  font-size: 1.9rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
-.btn-outline-secondary {
-    margin: 0 0 20px;
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
-.col-sm-4 {
-    background-color:rgba(0, 0, 0, 0.7);
-}
-.bg-custom {
-    background-color:rgba(0, 0, 0, 0.5);
-}
-.jumbotron{
-    position: relative;
-    z-index:-2;
-    background-color: transparent;
-}
-#video-background { 
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    overflow: hidden;
-    z-index: -1;
-    min-height: 100%;
-    min-width: 100%;
-}
-@font-face {
-    font-family: "Blacklisted";
-    src: url("/fonts/Blacklisted.ttf");
+.tags li {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--fg);
 }
